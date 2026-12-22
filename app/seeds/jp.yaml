@@ -5,6 +5,8 @@ proxies:
     port: 1253
     proto: tcp
     cipher: AES-128-CBC
+    data-ciphers: [AES-128-CBC]
+    handshake-timeout: 30
     auth: SHA1
     username: vpn
     password: vpn
@@ -92,6 +94,8 @@ proxies:
     port: 1730
     proto: tcp
     cipher: AES-128-CBC
+    data-ciphers: [AES-128-CBC]
+    handshake-timeout: 30
     auth: SHA1
     username: vpn
     password: vpn
@@ -179,6 +183,8 @@ proxies:
     port: 1696
     proto: tcp
     cipher: AES-128-CBC
+    data-ciphers: [AES-128-CBC]
+    handshake-timeout: 30
     auth: SHA1
     username: vpn
     password: vpn
@@ -266,6 +272,8 @@ proxies:
     port: 1780
     proto: tcp
     cipher: AES-128-CBC
+    data-ciphers: [AES-128-CBC]
+    handshake-timeout: 30
     auth: SHA1
     username: vpn
     password: vpn
