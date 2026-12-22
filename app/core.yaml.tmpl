@@ -1,0 +1,177 @@
+mode: rule
+log-level: warning
+ipv6: false
+external-controller: 127.0.0.1:19090
+dns:
+  enable: true
+  ipv6: false
+  nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+listeners:
+  - name: in-jp
+    type: vless
+    port: 18100
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/jp"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-kr
+    type: vless
+    port: 18101
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/kr"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-us
+    type: vless
+    port: 18102
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/us"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-ca
+    type: vless
+    port: 18103
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/ca"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-edu
+    type: vless
+    port: 18104
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/edu"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+  - name: in-twedu
+    type: vless
+    port: 18105
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/twedu"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
+proxy-providers:
+  jp:
+    type: file
+    path: /tmp/lists/jp.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 10
+      timeout: 8000
+      lazy: false
+  kr:
+    type: file
+    path: /tmp/lists/kr.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 10
+      timeout: 8000
+      lazy: false
+  us:
+    type: file
+    path: /tmp/lists/us.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 10
+      timeout: 8000
+      lazy: false
+  ca:
+    type: file
+    path: /tmp/lists/ca.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 10
+      timeout: 8000
+      lazy: false
+  edu:
+    type: file
+    path: /tmp/lists/edu.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 10
+      timeout: 8000
+      lazy: false
+  twedu:
+    type: file
+    path: /tmp/lists/twedu.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 10
+      timeout: 8000
+      lazy: false
+proxy-groups:
+  - name: HOME-JP
+    type: fallback
+    use:
+      - jp
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: HOME-KR
+    type: fallback
+    use:
+      - kr
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: HOME-US
+    type: fallback
+    use:
+      - us
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: HOME-CA
+    type: fallback
+    use:
+      - ca
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: HOME-EDU
+    type: fallback
+    use:
+      - edu
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+  - name: HOME-TWEDU
+    type: fallback
+    use:
+      - twedu
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
+rules:
+  - IN-NAME,in-jp,HOME-JP
+  - IN-NAME,in-kr,HOME-KR
+  - IN-NAME,in-us,HOME-US
+  - IN-NAME,in-ca,HOME-CA
+  - IN-NAME,in-edu,HOME-EDU
+  - IN-NAME,in-twedu,HOME-TWEDU
+  - MATCH,REJECT
