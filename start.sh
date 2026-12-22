@@ -17,6 +17,13 @@ cp /etc/app/seeds/countries.txt /tmp/lists/countries.txt 2>/dev/null || true
 envsubst '${APP_UUID}' < /etc/app/core.yaml.tmpl > /etc/app/core.yaml
 envsubst '${FEED_TOKEN}' < /etc/app/edge.conf.tmpl > /etc/app/edge.conf
 
+# Generate combined subscription at startup (contains APP_UUID, never in repo).
+FEED_DOMAIN="${FEED_DOMAIN:-harbor-j41z.onrender.com}"
+python3 /etc/app/scripts/make_feed.py --domain "$FEED_DOMAIN" --uuid "$APP_UUID" \
+  --countries JP,KR,US,CA,EDU,TWEDU,KREDU \
+  --labels EDU=JP-Edu-Academic,TWEDU=TW-Edu-TANet,KREDU=KR-Edu-University \
+  --out /etc/app/feed/list.txt
+
 GOMEMLIMIT=280MiB /usr/local/bin/core -d /tmp -f /etc/app/core.yaml &
 GOMEMLIMIT=48MiB /usr/local/bin/refresh &
 exec env GOMEMLIMIT=64MiB /usr/local/bin/edge run --config /etc/app/edge.conf --adapter caddyfile

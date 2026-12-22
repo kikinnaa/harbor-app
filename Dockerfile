@@ -21,11 +21,12 @@ RUN curl -fsSL -o /tmp/edge.tar.gz "$EDGE_URL" \
  && tar -xzf /tmp/edge.tar.gz -C /tmp caddy && mv /tmp/caddy /edge && chmod +x /edge
 
 FROM alpine:3.20
-RUN apk add --no-cache ca-certificates gettext
+RUN apk add --no-cache ca-certificates gettext python3
 COPY --from=fetch /core /usr/local/bin/core
 COPY --from=fetch /edge /usr/local/bin/edge
 COPY --from=refresh-build /refresh /usr/local/bin/refresh
 COPY app/ /etc/app/
+COPY scripts/ /etc/app/scripts/
 COPY start.sh /usr/local/bin/start.sh
 RUN chmod +x /usr/local/bin/start.sh /usr/local/bin/core /usr/local/bin/edge /usr/local/bin/refresh
 EXPOSE 8080

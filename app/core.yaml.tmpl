@@ -69,6 +69,16 @@ listeners:
     users:
       - username: u
         uuid: "${APP_UUID}"
+  - name: in-kredu
+    type: vless
+    port: 18106
+    listen: 127.0.0.1
+    udp: true
+    allow-insecure: true
+    ws-path: "/ch/kredu"
+    users:
+      - username: u
+        uuid: "${APP_UUID}"
 proxy-providers:
   jp:
     type: file
@@ -124,6 +134,15 @@ proxy-providers:
       interval: 10
       timeout: 8000
       lazy: false
+  kredu:
+    type: file
+    path: /tmp/lists/kredu.yaml
+    health-check:
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 10
+      timeout: 8000
+      lazy: false
 proxy-groups:
   - name: HOME-JP
     type: fallback
@@ -167,6 +186,13 @@ proxy-groups:
     url: "http://www.gstatic.com/generate_204"
     interval: 10
     lazy: false
+  - name: HOME-KREDU
+    type: fallback
+    use:
+      - kredu
+    url: "http://www.gstatic.com/generate_204"
+    interval: 10
+    lazy: false
 rules:
   - IN-NAME,in-jp,HOME-JP
   - IN-NAME,in-kr,HOME-KR
@@ -174,4 +200,5 @@ rules:
   - IN-NAME,in-ca,HOME-CA
   - IN-NAME,in-edu,HOME-EDU
   - IN-NAME,in-twedu,HOME-TWEDU
+  - IN-NAME,in-kredu,HOME-KREDU
   - MATCH,REJECT
